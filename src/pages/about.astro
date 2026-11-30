@@ -14,6 +14,92 @@ import Meta from "../components/meta.astro";
             font-weight: 700;
             text-decoration: underline;
         }
+
+        .about-intro {
+            display: grid;
+            grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+            gap: 1rem;
+            align-items: start;
+            margin: 0.5rem 0 1.5rem;
+        }
+
+        .about-intro > * {
+            min-width: 0;
+        }
+
+        .about-intro img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .about-bio-text p {
+            margin-bottom: 1rem;
+        }
+
+        .cv {
+            margin: 1.5rem 0;
+        }
+
+        .cv-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cv-contact {
+            font-style: normal;
+            line-height: 1.7;
+        }
+
+        .cv-headshot {
+            display: block;
+            width: min(32%, 220px);
+            height: auto;
+            border-radius: 4px;
+        }
+
+        .cv-section {
+            margin: 1.5rem 0;
+        }
+
+        .cv-section h3 {
+            margin-bottom: 0.6rem;
+        }
+
+        .cv-section > :not(h3) {
+            margin-left: 1.25rem;
+        }
+
+        .cv-section > ul {
+            padding-left: 1.25rem;
+        }
+
+        .cv-entry {
+            margin: 0 0 0.9rem;
+            line-height: 1.55;
+        }
+
+        .cv-entry ul {
+            margin: 0.3rem 0 0 1.5rem;
+        }
+
+        @media (max-width: 500px) {
+            .about-intro {
+                grid-template-columns: 1fr;
+            }
+
+            .cv-header {
+                gap: 1rem;
+            }
+
+            .cv-headshot {
+                width: 38%;
+            }
+        }
     </style>
 
     <Meta/>
@@ -25,14 +111,128 @@ import Meta from "../components/meta.astro";
         <div class="content_display_panel custom_override"> 
 
         <div class="left-align-text">
-        <h3>About Lisa</h3><br />
-        <p><img src="/assets/LisaBio.png" alt="A drawing of Lisa." class="page_image" width="50%" align="center"/></p><br />
-        <p>Lisa (she/they) is currently studying for an <a href="https://www.cca.edu/academics/degrees/mfa-comics/">MFA in Comics</a> at the California College of the Arts. She graduates July 2027.</p><br />
-        <p>She lives on Camano Island, WA with her girlfriend <b><a href="https://absolutelyprobablynot.com">Raine</a></b> and her two corgis Brownee (5) and Gnocchi (4).  They both joined the <a href="https://camanoarts.org/" target="_blank">Camano Arts Association</a> in 2026.  You can see <a href="https://camanoarts.org/gallery/lisa-dahl/" target="_blank">Lisa's member page here!</a></p><br />
-        <p>Lisa loves to read and draw about sci-fi, queer romance and memoir.  During the day, she works at a video game studio.
-        Her dream is to open a Comics Library & Workshop in the Seattle area.</p><br /><br />
-        <p>You can reach Lisa at <b><a href="mailto:dahllm@gmail.com">dahllm@gmail.com</a></b> or <b>Dahllm</b> on Discord and <a href="https://instagram.com/dahllm">Instagram</a>!</p><br /><br />
+        <h2>About Lisa</h2><br />
+        <div class="about-intro">
+            <img src="/assets/LisaBio.png" alt="A drawing of Lisa." />
+            <div class="about-bio-text">
+                <p>Lisa (she/they) is studying for an <a href="https://www.cca.edu/academics/degrees/mfa-comics/">MFA in Comics</a> at the California College of the Arts, graduating June 2027.</p>
+                <p>She lives on Camano Island, WA with her girlfriend <b><a href="https://absolutelyprobablynot.com">Raine</a></b> and her two corgis Brownee (5) and Gnocchi (4). Lisa &amp; Raine both joined the <a href="https://camanoarts.org/" target="_blank">Camano Arts Association</a> in 2026. You can see <a href="https://camanoarts.org/gallery/lisa-dahl/" target="_blank">Lisa's member page here!</a></p>
+                <p>Lisa loves to read and draw about sci-fi, queer romance and memoir. During the day, she works at a video game studio. Her dream is to open a Comics Library &amp; Workshop in the Seattle area.</p>
+                <p>You can reach Lisa at <b><a href="mailto:dahllm@gmail.com">dahllm@gmail.com</a></b> or <b>Dahllm</b> on Discord and <a href="https://instagram.com/dahllm">Instagram</a>!</p>
+            </div>
+        </div>
 
+        <hr><br />
+        <h2>Curriculum Vitae</h2>
+
+        <section class="cv" aria-label="Curriculum vitae">
+            <header class="cv-header">
+                <div>
+                    <h2>LISA DAHL</h2>
+                    <address class="cv-contact">
+                        <a href="https://lisadahl.co" target="_blank" rel="noopener noreferrer">lisadahl.co</a><br />
+                        <a href="mailto:dahllm@gmail.com">dahllm@gmail.com</a><br />
+                        Camano Island, WA 98282 USA<br />
+                        <a href="tel:+12069303780">(206) 930 - 3780</a>
+                    </address>
+                </div>
+                <img
+                    src="/assets/lisadahl-headshot-102026.jpg"
+                    alt="Lisa Dahl"
+                    class="cv-headshot"
+                />
+            </header>
+
+            <section class="cv-section">
+                <h3>Published Books</h3>
+                <p class="cv-entry"><strong>Self-Published</strong></p>
+                <ul>
+                    <li><a href="https://lisadahl.co/comics/20261020-wingfoilinginmaui/1/" target="_blank" rel="noopener noreferrer">Wingfoiling in Maui</a> (24 pages) - October 2026</li>
+                    <li><a href="https://lisadahl.co/comics/20260825-diagnosingbanshee/1/" target="_blank" rel="noopener noreferrer">Diagnosing Banshee</a> (36 pages) - September 2026</li>
+                    <li><a href="https://lisadahl.co/comics/20260508-optimismforbansheeintro/1/" target="_blank" rel="noopener noreferrer">Beaches for Banshee</a> (16 pages) - June 2026</li>
+                    <li><a href="https://lisadahl.co/comics/20240415-aboutthefood/1/" target="_blank" rel="noopener noreferrer">It’s About the Food - Mutual Addiction Disorder</a> (16 pages) - May 2023</li>
+                    <li><a href="https://lisadahl.co/comics/20171031-twoplanetsprologue/1/" target="_blank" rel="noopener noreferrer">Two Planets: Prologue</a> (36 pages) - October 2019</li>
+                </ul>
+            </section>
+
+            <section class="cv-section">
+                <h3>Education</h3>
+                <p class="cv-entry">
+                    <strong><a href="https://www.cca.edu/humanities-sciences/mfa-comics/" target="_blank" rel="noopener noreferrer">California College of the Arts</a></strong> - San Francisco, CA<br />
+                    MFA in Comics, 2027
+                </p>
+                <p class="cv-entry">
+                    <strong><a href="https://www.kcpinternational.com/spring-term/?gad_source=1&amp;gad_campaignid=17813211061&amp;gbraid=0AAAAADyhgRNgo06RY2GkUV_ru3tajd_Wx&amp;gclid=CjwKCAiAt6_YBhA7EiwAeGntHJqocwkyKTRzj7nP58uF9D-0UiBDXblRtM3F-7y6L08orMZTkcYDAxoC6WoQAvD_BwE" target="_blank" rel="noopener noreferrer">KCP International</a></strong> - Tokyo, Japan<br />
+                    Japanese Language Immersion Program, 2018
+                </p>
+                <p class="cv-entry">
+                    <strong><a href="https://www.cheme.washington.edu/" target="_blank" rel="noopener noreferrer">University of Washington</a></strong> - Seattle, WA<br />
+                    B.S. in Chemical Engineering, 2008<br />
+                    Graduated with Honors
+                </p>
+            </section>
+
+            <section class="cv-section">
+                <h3>Academic Affiliations</h3>
+                <p class="cv-entry"><strong><a href="https://www.graphicmedicine.org/graphic-medicine-international-collective/" target="_blank" rel="noopener noreferrer">Graphic Medicine International Collective</a></strong> - Community Participant</p>
+                <p class="cv-entry"><strong><a href="https://camanoarts.org/" target="_blank" rel="noopener noreferrer">Camano Arts Association</a></strong> - Gallery Contributor &amp; Volunteer</p>
+            </section>
+
+            <section class="cv-section">
+                <h3>Awards, Grants and Fellowships</h3>
+                <p class="cv-entry"><strong><a href="https://portal.cca.edu/essentials/financial-aid/steps-to-apply-and-types-of-aid/undergraduate/scholarships-and-grants/all-college-honors-awards/" target="_blank" rel="noopener noreferrer">All College Honors Scholarship</a></strong>, California College of the Arts - May 2026</p>
+            </section>
+
+            <section class="cv-section">
+                <h3>Academic History and Past Courses Taught</h3>
+                <p class="cv-entry">
+                    <strong>Graphic Medicine Workshop</strong> - Workshop Host<br />
+                    Berkeley Public Library, Berkeley, CA<br />
+                    Facilitated by <a href="https://berkeleypubliclibrary.libnet.info/event/18020342" target="_blank" rel="noopener noreferrer">California College of the Arts Comics Forever Art Exhibition</a><br />
+                    TBD - Upcoming December 2026
+                </p>
+                <p class="cv-entry">
+                    <strong>Graphic Memoir, Comics Journalism and Nonfiction</strong> - Graduate Teaching Assistant<br />
+                    California College of the Arts, San Francisco, CA<br />
+                    TA for <a href="https://www.andywarnercomics.com/" target="_blank" rel="noopener noreferrer">Andy Warner</a> for Fall Semester (September to December) 2026
+                </p>
+            </section>
+
+            <section class="cv-section">
+                <h3>Panel Appearances</h3>
+                <p class="cv-entry"><i>TBD!</i></p>
+            </section>
+
+            <section class="cv-section">
+                <h3>Lectures</h3>
+                <p class="cv-entry"><i>TBD!</i></p>
+            </section>
+
+            <section class="cv-section">
+                <h3>Professional Career History</h3>
+                <p class="cv-entry"><strong>Bungie, Inc.</strong> - Bellevue, WA<br />QA Director<br />June 2022 to Present</p>
+                <p class="cv-entry"><strong>Amazon Games</strong> - Seattle, WA<br />QA Manager<br />March 2020 to May 2022</p>
+                <p class="cv-entry"><strong>Happy Returns</strong> - Santa Monica, CA<br />Lead QA Engineer<br />August 2019 to February 2020</p>
+                <p class="cv-entry"><strong>Blizzard Entertainment</strong> - Irvine, CA<br />Senior Test Lead<br />July 2018 to August 2019</p>
+                <p class="cv-entry"><strong>Snap, Inc.</strong> - Venice, CA<br />Release Manager &amp; QA Engineer II<br />September 2014 to September 2017</p>
+                <p class="cv-entry"><strong>Meetup</strong> - New York, NY<br />QA Engineer<br />February 2014 to August 2014</p>
+                <p class="cv-entry"><strong>Amazon</strong> - Seattle, WA<br />Lead QA Engineer<br />August 2013 to January 2014</p>
+                <p class="cv-entry"><strong>Microsoft</strong> - Redmond, WA<br />Software Development in Test II<br />August 2008 to July 2013</p>
+            </section>
+
+            <section class="cv-section">
+                <h3>Skills &amp; Materials Used</h3>
+                <ul>
+                    <li>Adobe Creative Suite (Photoshop, Illustrator, InDesign)</li>
+                    <li>Procreate</li>
+                    <li>Clip Studio EX</li>
+                    <li>Visual Studio Code</li>
+                </ul>
+            </section>
+        </section>
+
+        <hr>
+            <br /><br />
         <p><img src="/assets/aboutme.jpg" alt="A picture of Lisa and Banshee." class="page_image" width="50%" align="center" /></p><br />
         </div>
         </div>
