@@ -15,6 +15,11 @@ import Meta from "../components/meta.astro";
             text-decoration: underline;
         }
     </style>
+    <style is:global>
+        #kofi-shop-embed .kofi-shop-info > p:nth-child(2) {
+            display: none;
+        }
+    </style>
     <script slot="shop" defer src="https://cdn.ko-fi.tools/v2/js/shop.js"></script>
     <Meta/>
 
