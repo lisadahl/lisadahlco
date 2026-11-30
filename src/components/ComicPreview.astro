@@ -6,7 +6,7 @@ const {title, link, subtitle, imgTitle, lastUpdated, pagecount} = Astro.props;
 <li class = "comic_preview libertinus-sans-regular">
     <span class="title_overlay">
         <span class="title_overlay_title">{title}</span>
-        <span class="title_overlay_details"><i>{lastUpdated}{pagecount ? ` - ${pagecount} pages` : ""}</i></span>
+        <span class="title_overlay_details"><i>{lastUpdated}{pagecount ? ` - ${pagecount} ${pagecount === 1 ? "page" : "pages"}` : ""}</i></span>
     </span>
     <a href={link} class="comic_link_wrapper">
         <img 
