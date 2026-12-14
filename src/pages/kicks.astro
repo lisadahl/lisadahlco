@@ -1,0 +1,357 @@
+---
+import "../styles/fonts.css";
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+
+const projectCoverUrl = "/assets/CorgisInMyGameDevTitle.PNG";
+
+const rewards = [
+  { amount: "$1", name: "A little treat!", description: "Support the campaign without any loose papers.", limit: "No limit" },
+  { amount: "$5", name: "Downloadable PDF", description: "A printable PDF of the cards and instructions to play at home! Bring your own scissors, tokens and dice.", limit: "No limit" },
+  { amount: "$15", name: "The Game Cards, Shipped to You!", description: "A full ready-to-play deck (36 cards) printed on nice cardstock and trimmed.", limit: "Limited to 200 backers" },
+  { amount: "$25", name: "The Game: Collector's Edition", description: "The full deck packed with a signed instruction sheet, game tokens and a wooden die! All you need is 2-5 friends!", limit: "Limited to 20 backers" },
+];
+
+const stretchGoals = [
+  { amount: "$1,100", name: "Corgi-themed Tokens", description: "We can afford Sticker paper to make Corgi-themed tokens!" },
+  { amount: "$1,500", name: "Hologram Cards and Expansion Packs!", description: "We can add holographic cards and discipline-specific expansion packs!" },
+  { amount: "$2,000", name: "A Playable 2D Video Game", description: "If unlocked, all backers can play this game developed by Pocket Game Developer co-creator Raine Walton!" },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Corgis? In My Game Dev? A Card Game by Lisa Dahl</title>
+    <meta name="description" content="Help bring Corgis? In My Game Dev? to life as a fun little card game for anyone!" />
+    <link rel="canonical" href="https://lisadahl.co/kicks" />
+    <meta property="og:title" content="Corgis? In My Game Dev? A Card Game by Lisa Dahl" />
+    <meta property="og:description" content="Help bring Corgis? In My Game Dev? to life as a fun little card game for anyone!" />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <div class="campaign-page">
+      <header class="campaign-header">
+        <a class="creator-link" href="/" aria-label="Lisa Dahl home">LISA DAHL'S COMICS</a>
+        <span class="preview-label">CAMPAIGN PREVIEW</span>
+      </header>
+
+      <main>
+        <section class="campaign-intro" aria-labelledby="campaign-title">
+          <div class="intro-text">
+            <h1 id="campaign-title">Corgis? In MY Game Dev?<br /><em>A Card Game</em></h1>
+            <p class="intro-copy">An homage to Cheapass Games' <i>The Big Cheese</i>, here is a modernized and silly little card game about AAA game dev!</p>
+          </div>
+          <img class="intro-cover" src={projectCoverUrl} alt="Corgis? In My Game Dev? cover illustration" />
+        </section>
+
+        <div class="campaign-grid">
+          <div class="story-column">
+            <section class="video-section" aria-label="Campaign video">
+              <div class="video-frame">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/Lix5WKTXfdo"
+                  title="Corgis? In My Game Dev? campaign video"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <p class="video-caption">Meet the developers and the project!</p>
+            </section>
+
+            <section class="story-section" id="story">
+              <p class="eyebrow">The project</p>
+              <h2>From homework to your board game pile</h2>
+              <p><i>Corgis? In My Game Dev?</i> is a silly little card game making fun of AAA game development experiences.  Please don't take it too seriously.<br /><br /></p>
+              <p>The game is a 3 to 6 player, 30-minute experience where you and your corgi reports mature your project output up to 200 points before anyone else.<br /><br /></p>
+              <p>As a true homage to Cheapass Games, the game is accessible to anyone with a home printer, but you can also pledge to a version where some poor dog did all the printing and trimming and shipping work for you!</p>
+              <div class="project-facts">
+                <div><span>Format</span><strong>Printable PDF OR physical 36-card game in a 6" x 9" envelope</strong></div>
+                <div><span>Length</span><strong>9 card types in a 36-card deck<br />30 minute game</strong></div>
+                <div><span>Ships from</span><strong>United States</strong></div>
+              </div>
+            </section>
+
+            <section class="budget-section" aria-labelledby="budget-title">
+              <p class="eyebrow">Pay no attention to the first pie chart in the video. She's cheating.</p>
+              <h2 id="budget-title">Where the money goes</h2>
+              <div class="budget-layout">
+                <div class="pie-chart" role="img" aria-label="Budget breakdown: printing 48 percent, shipping 22 percent, fulfillment 16 percent, fees 14 percent">
+                  <span>Budget</span>
+                </div>
+                <ul class="budget-legend">
+                  <li><span class="legend-swatch printing"></span><span>Cardstock and Game Packaging</span><strong>11%</strong></li>
+                  <li><span class="legend-swatch printing"></span><span>Printer Costs</span><strong>39%</strong></li>
+                  <li><span class="legend-swatch shipping"></span><span>Artist Compensation</span><strong>15%</strong></li>
+                  <li><span class="legend-swatch fulfillment"></span><span>Tokens & Stickers & Dice</span><strong>20%</strong></li>
+                  <li><span class="legend-swatch fees"></span><span>Shipping & Platform Fees</span><strong>15%</strong></li>
+                </ul>
+              </div>
+              <p class="fine-print">Estimated breakdown of the campaign goal.</p>
+            </section>
+
+            <section class="stretch-section" aria-labelledby="stretch-title">
+              <p class="eyebrow">If we go further</p>
+              <h2 id="stretch-title">Stretch goals</h2>
+              <p class="section-lede">Every stretch goal makes the game bigger, bolder, fancier!</p>
+              <ol class="stretch-list">
+                {stretchGoals.map((goal, index) => (
+                  <li class="stretch-goal">
+                    <span class="goal-marker" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                    <div><strong>{goal.amount} <span>{goal.name}</span></strong><p>{goal.description}</p></div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section class="risks-section" aria-labelledby="risks-title">
+              <p class="eyebrow">A note from Lisa</p>
+              <h2 id="risks-title">The plan</h2>
+              <p>The files are all complete! Funding supports the final print production and fulfillment. The downloadable PDF is ready as soon as the Kickstarter closes.  I’ll let physical-reward backers know promptly if any part of the schedule changes.<br /><br /></p>
+              <p>Please note this is a fake Kickstarter done for a homework assignment at California College of the Arts.  This game is directly parodying "The Big Cheese", a card game by Cheapass Games that is really, really cute and you should buy it <a href="https://crabfragmentlabs.com/shop/p/big-cheese" target="_blank" rel="noopener noreferrer">here</a>!<br /><br /></p>
+              <p>If you are somehow actually interested in this corgi game, you can <a href="assets/CorgisInMyGameDev-PrintablePDF-PrintDoubleSidedOnLongEdge.pdf" target="_blank" rel="noopener noreferrer">download the printable PDF FOR FREE here</a> or buy a copy of <a href="https://ko-fi.com/s/222d44cf6f" target="_blank" rel="noopener noreferrer">VERY LIMITED PHYSICAL PACKAGE here</a>!<br /><br /></p>
+            </section>
+          </div>
+
+          <aside class="pledge-column" aria-label="Campaign funding and pledge rewards">
+            <section class="funding-panel" aria-label="Campaign progress">
+              <p class="funded-amount">$25 <span>pledged</span></p>
+              <div class="progress-track" role="progressbar" aria-label="Campaign funding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="2">
+                <span></span>
+              </div>
+              <p class="funding-detail"><strong>2%</strong> of $1,000 goal</p>
+              <div class="funding-stats"><p><strong>1</strong><span>backer</span></p><p><strong>18</strong><span>days to go</span></p></div>
+              <a class="back-button" href="#rewards">Back this project</a>
+              <p class="all-or-nothing">All-or-nothing funding. Your card is only charged if the project reaches its goal.</p>
+            </section>
+
+            <section class="rewards-section" id="rewards" aria-labelledby="rewards-title">
+              <div class="rewards-heading"><p class="eyebrow">Choose your reward</p><h2 id="rewards-title">Pledge levels</h2></div>
+              {rewards.map((reward) => (
+                <article class="reward-tier">
+                  <p class="reward-amount">{reward.amount}</p>
+                  <h3>{reward.name}</h3>
+                  <p class="reward-description">{reward.description}</p>
+                  <p class="reward-limit">{reward.limit}</p>
+                  <a href="https://lisadahl.co">Select this reward <span aria-hidden="true">→</span></a>
+                </article>
+              ))}
+            </section>
+          </aside>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  </body>
+</html>
+
+<style>
+  :global(body) {
+    background: #f5f2eb;
+    color: #24231f;
+  }
+
+  .campaign-page {
+    --ink: #24231f;
+    --muted: #716f67;
+    --paper: #fffefa;
+    --line: #dedbd1;
+    --tomato: #cb4e37;
+    --yellow: #e9b847;
+    --teal: #39877b;
+    --blue: #7394b6;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 9% 12%, rgba(233, 184, 71, .13), transparent 28rem), #f5f2eb;
+    color: var(--ink);
+  }
+
+  .campaign-page a { font-weight: 700; }
+
+  .campaign-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 1.4rem 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .creator-link {
+    color: var(--ink);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-decoration: none;
+  }
+
+  .creator-link span { color: var(--tomato); padding: 0 .25rem; }
+  .preview-label { color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .1em; }
+
+  main {
+    width: min(1120px, calc(100% - 3rem));
+    margin: 0 auto;
+  }
+
+  .campaign-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(240px, .7fr);
+    align-items: center;
+    gap: 2rem;
+    padding: 4.2rem 0 2.4rem;
+  }
+
+  .intro-cover { display: block; width: 80%; aspect-ratio: 3 / 5; object-fit: cover; }
+
+  .eyebrow {
+    margin-bottom: .7rem;
+    color: var(--tomato);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  h1, h2, h3, p { margin-top: 0; }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+
+  h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 500;
+    line-height: .98;
+  }
+
+  h1 em { color: var(--tomato); font-weight: 400; }
+  .intro-copy { max-width: 580px; color: #55534d; font-size: 1.08rem; line-height: 1.7; }
+
+  .campaign-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(280px, .8fr);
+    align-items: start;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    padding-bottom: 3rem;
+  }
+
+  .story-column, .pledge-column { min-width: 0; }
+  .video-frame { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #26241f; }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-caption { margin: .55rem 0 0; color: var(--muted); font-size: .78rem; }
+
+  .story-section, .budget-section, .stretch-section, .risks-section { padding: 3.2rem 0; border-bottom: 1px solid var(--line); }
+  .story-section h2, .budget-section h2, .stretch-section h2, .risks-section h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .story-section > p:not(.eyebrow), .risks-section > p:not(.eyebrow) { color: #535149; line-height: 1.8; }
+
+  .project-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .project-facts div { display: grid; gap: .35rem; }
+  .project-facts span { color: var(--muted); font-size: .72rem; }
+  .project-facts strong { font-size: .82rem; }
+
+  .budget-layout { display: flex; align-items: center; gap: 2rem; margin-top: 1.8rem; }
+  .pie-chart {
+    display: grid;
+    flex: 0 0 170px;
+    width: 170px;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: conic-gradient(var(--tomato) 0 48%, var(--yellow) 48% 70%, var(--teal) 70% 86%, var(--blue) 86% 100%);
+  }
+
+  .pie-chart span {
+    display: grid;
+    width: 82px;
+    aspect-ratio: 1;
+    place-content: center;
+    border-radius: 50%;
+    background: var(--paper);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: .85rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .budget-legend { flex: 1; list-style: none; padding: 0; }
+  .budget-legend li { display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: .6rem; padding: .55rem 0; border-bottom: 1px solid var(--line); font-size: .78rem; }
+  .budget-legend strong { font-size: .78rem; }
+  .legend-swatch { width: 10px; height: 10px; border-radius: 50%; }
+  .printing { background: var(--tomato); }
+  .shipping { background: var(--yellow); }
+  .fulfillment { background: var(--teal); }
+  .fees { background: var(--blue); }
+  .fine-print { margin: .8rem 0 0; color: var(--muted); font-size: .72rem; }
+
+  .section-lede { color: var(--muted); font-size: .9rem; }
+  .stretch-list { list-style: none; padding: 0; margin: 1.7rem 0 0; }
+  .stretch-goal { display: grid; grid-template-columns: 42px 1fr; gap: 1rem; padding: 1.15rem 0; border-top: 1px solid var(--line); }
+  .goal-marker { display: grid; width: 36px; aspect-ratio: 1; place-items: center; border: 1px solid var(--tomato); border-radius: 50%; color: var(--tomato); font-size: .68rem; font-weight: 700; }
+  .stretch-goal strong { font-size: .92rem; }
+  .stretch-goal strong span { padding-left: .3rem; font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; font-weight: 400; }
+  .stretch-goal p { margin: .4rem 0 0; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+
+  .funding-panel { padding: 1.35rem; border: 1px solid var(--line); background: rgba(255, 254, 250, .85); }
+  .funded-amount { margin-bottom: .9rem; font-family: Georgia, "Times New Roman", serif; font-size: 2.1rem; }
+  .funded-amount span { color: var(--muted); font-family: "Open Sans", sans-serif; font-size: .76rem; }
+  .progress-track { height: 8px; overflow: hidden; background: #e7e2d7; }
+  .progress-track span { display: block; width: 2%; height: 100%; background: var(--teal); }
+  .funding-detail { margin: .65rem 0 1.15rem; color: var(--muted); font-size: .8rem; }
+  .funding-detail strong { color: var(--ink); }
+  .funding-stats { display: flex; gap: 2.3rem; margin-bottom: 1.15rem; }
+  .funding-stats p { display: grid; gap: .1rem; margin: 0; }
+  .funding-stats strong { font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; font-weight: 500; }
+  .funding-stats span { color: var(--muted); font-size: .72rem; }
+  .back-button { display: block; padding: .88rem 1rem; background: var(--teal); color: white; font-size: .9rem; font-weight: 700; text-align: center; text-decoration: none; transition: background .2s ease; }
+  .back-button:hover { background: #286d63; }
+  .all-or-nothing { margin: .85rem 0 0; color: var(--muted); font-size: .7rem; line-height: 1.5; }
+
+  .rewards-section { padding-top: 2rem; }
+  .rewards-heading { margin-bottom: 1rem; }
+  .rewards-heading h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.8rem; font-weight: 500; }
+  .reward-tier { margin-bottom: .8rem; padding: 1.2rem; border: 1px solid var(--line); background: var(--paper); transition: border-color .2s ease, transform .2s ease; }
+  .reward-tier:hover { transform: translateY(-2px); border-color: #aaa397; }
+  .reward-amount { margin-bottom: .35rem; color: var(--tomato); font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; }
+  .reward-tier h3 { margin-bottom: .45rem; font-size: .94rem; }
+  .reward-description { margin-bottom: .8rem; color: #5f5c55; font-size: .8rem; line-height: 1.6; }
+  .reward-limit { margin-bottom: .9rem; color: var(--muted); font-size: .69rem; }
+  .reward-tier a { display: flex; justify-content: space-between; padding-top: .75rem; border-top: 1px solid var(--line); color: var(--ink); font-size: .78rem; font-weight: 700; text-decoration: none; }
+  .reward-tier a:hover { color: var(--tomato); }
+
+  @media (max-width: 760px) {
+    .campaign-header { padding: 1.1rem 1.25rem; }
+    main { width: min(100% - 2.5rem, 600px); }
+    .campaign-intro { grid-template-columns: 1fr; gap: 1.3rem; padding: 3rem 0 1.8rem; }
+    .intro-cover { max-width: 440px; }
+    .campaign-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .pledge-column { display: grid; grid-template-columns: 1fr; }
+    .funding-panel { order: 0; }
+    .rewards-section { order: 1; }
+    .budget-layout { gap: 1.2rem; }
+    .pie-chart { flex-basis: 135px; width: 135px; }
+    .project-facts { grid-template-columns: 1fr; gap: .8rem; }
+    .project-facts div { grid-template-columns: 100px 1fr; align-items: baseline; }
+  }
+
+  @media (max-width: 380px) {
+    .budget-layout { align-items: flex-start; flex-direction: column; }
+    .budget-legend { width: 100%; }
+    .preview-label { font-size: .58rem; }
+  }
+</style>
