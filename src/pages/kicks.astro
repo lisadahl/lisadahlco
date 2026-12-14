@@ -4,6 +4,7 @@ import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 
 const projectCoverUrl = "/assets/CorgisInMyGameDevTitle.PNG";
+const cardImageGroups = [[1, 2, 3], [4, 5, 6], [7, 8, 9]] as const;
 
 const rewards = [
   { amount: "$1", name: "A little treat!", description: "Support the campaign without any loose papers.", limit: "No limit" },
@@ -65,9 +66,24 @@ const stretchGoals = [
             <section class="story-section" id="story">
               <p class="eyebrow">The project</p>
               <h2>From homework to your board game pile</h2>
-              <p><i>Corgis? In My Game Dev?</i> is a silly little card game making fun of AAA game development experiences.  Please don't take it too seriously.<br /><br /></p>
-              <p>The game is a 3 to 6 player, 30-minute experience where you and your corgi reports mature your project output up to 200 points before anyone else.<br /><br /></p>
-              <p>As a true homage to Cheapass Games, the game is accessible to anyone with a home printer, but you can also pledge to a version where some poor dog did all the printing and trimming and shipping work for you!</p>
+              <div class="card-gallery" role="group" aria-label="Game cards 1 through 3">
+                {cardImageGroups[0].map((number) => (
+                  <img src={`/assets/CorgisInMyGameDevCards-${number}.png`} alt={`Game card ${number}`} loading="lazy" />
+                ))}
+              </div>
+              <p><i>Corgis? In My Game Dev?</i> is a silly little card game making fun of AAA game development experiences. Please don't take it too seriously.</p>
+              <div class="card-gallery" role="group" aria-label="Game cards 4 through 6">
+                {cardImageGroups[1].map((number) => (
+                  <img src={`/assets/CorgisInMyGameDevCards-${number}.png`} alt={`Game card ${number}`} loading="lazy" />
+                ))}
+              </div>
+              <p>The game is a 3 to 6 player, 30-minute experience where you and your corgi reports mature your project output up to 200 points before anyone else.</p>
+              <div class="card-gallery" role="group" aria-label="Game cards 7 through 9">
+                {cardImageGroups[2].map((number) => (
+                  <img src={`/assets/CorgisInMyGameDevCards-${number}.png`} alt={`Game card ${number}`} loading="lazy" />
+                ))}
+              </div>
+              <p>As a true homage to Cheapass Games, the game is <a href="https://lisadahl.co/assets/CorgisInMyGameDev-PrintablePDF-PrintDoubleSidedOnLongEdge.pdf" target="_blank" rel="noopener noreferrer">accessible to anyone with a home printer</a>, but you can also pledge to a version where some poor dog did all the printing and trimming and shipping work for you!</p>
               <div class="project-facts">
                 <div><span>Format</span><strong>Printable PDF OR physical 36-card game in a 6" x 9" envelope</strong></div>
                 <div><span>Length</span><strong>9 card types in a 36-card deck<br />30 minute game</strong></div>
@@ -252,6 +268,15 @@ const stretchGoals = [
   }
 
   .story-section > p:not(.eyebrow), .risks-section > p:not(.eyebrow) { color: #535149; line-height: 1.8; }
+
+  .card-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .65rem;
+    margin: 1.4rem 0;
+  }
+
+  .card-gallery img { display: block; width: 100%; height: auto; }
 
   .project-facts {
     display: grid;
