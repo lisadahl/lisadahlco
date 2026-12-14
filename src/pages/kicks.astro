@@ -79,11 +79,11 @@ const stretchGoals = [
               <p class="eyebrow">Pay no attention to the first pie chart in the video. She's cheating.</p>
               <h2 id="budget-title">Where the money goes</h2>
               <div class="budget-layout">
-                <div class="pie-chart" role="img" aria-label="Budget breakdown: printing 48 percent, shipping 22 percent, fulfillment 16 percent, fees 14 percent">
+                <div class="pie-chart" role="img" aria-label="Budget breakdown: cardstock and packaging 11 percent, printer costs 39 percent, artist compensation 15 percent, tokens and stickers 20 percent, shipping and platform fees 15 percent">
                   <span>Budget</span>
                 </div>
                 <ul class="budget-legend">
-                  <li><span class="legend-swatch printing"></span><span>Cardstock and Game Packaging</span><strong>11%</strong></li>
+                  <li><span class="legend-swatch other"></span><span>Cardstock and Game Packaging</span><strong>11%</strong></li>
                   <li><span class="legend-swatch printing"></span><span>Printer Costs</span><strong>39%</strong></li>
                   <li><span class="legend-swatch shipping"></span><span>Artist Compensation</span><strong>15%</strong></li>
                   <li><span class="legend-swatch fulfillment"></span><span>Tokens & Stickers & Dice</span><strong>20%</strong></li>
@@ -164,6 +164,7 @@ const stretchGoals = [
     --yellow: #e9b847;
     --teal: #39877b;
     --blue: #7394b6;
+    --purple: #9673a6;
     min-height: 100vh;
     background: radial-gradient(ellipse at 9% 12%, rgba(233, 184, 71, .13), transparent 28rem), #f5f2eb;
     color: var(--ink);
@@ -273,7 +274,7 @@ const stretchGoals = [
     aspect-ratio: 1;
     place-items: center;
     border-radius: 50%;
-    background: conic-gradient(var(--tomato) 0 48%, var(--yellow) 48% 70%, var(--teal) 70% 86%, var(--blue) 86% 100%);
+    background: conic-gradient(var(--tomato) 0 10%, var(--yellow) 11% 50%, var(--teal) 50% 65%, var(--blue) 65% 85%, var(--purple) 85% 100%);
   }
 
   .pie-chart span {
@@ -293,10 +294,11 @@ const stretchGoals = [
   .budget-legend li { display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: .6rem; padding: .55rem 0; border-bottom: 1px solid var(--line); font-size: .78rem; }
   .budget-legend strong { font-size: .78rem; }
   .legend-swatch { width: 10px; height: 10px; border-radius: 50%; }
-  .printing { background: var(--tomato); }
-  .shipping { background: var(--yellow); }
-  .fulfillment { background: var(--teal); }
-  .fees { background: var(--blue); }
+  .other { background: var(--tomato); }
+  .printing { background: var(--yellow); }
+  .shipping { background: var(--teal); }
+  .fulfillment { background: var(--blue); }
+  .fees { background: var(--purple); }
   .fine-print { margin: .8rem 0 0; color: var(--muted); font-size: .72rem; }
 
   .section-lede { color: var(--muted); font-size: .9rem; }
